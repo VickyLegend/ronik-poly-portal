@@ -2,31 +2,30 @@ import { useNavigate } from 'react-router-dom'
 
 // ─── Props ────────────────────────────────────────────────────────────────────
 
-interface StudentSidebarProps {
-  activeItem: 'Dashboard' | 'Payments' | 'Hostel' | 'Courses' | 'Results' | 'Documents' | 'Profile'
-  pendingPayments?: number
+interface StaffSidebarProps {
+  activeItem:
+    | 'Dashboard'
+    | 'My Courses'
+    | 'Upload Results'
+    | 'My Students'
+    | 'Result Status'
+    | 'My Profile'
 }
 
 // ─── Nav config ───────────────────────────────────────────────────────────────
 
 const NAV_ITEMS = [
-  { icon: '⊞', label: 'Dashboard', path: '/student/dashboard' },
-  { icon: '💳', label: 'Payments',  path: '/student/pay-fees'  },
-  { icon: '🏠', label: 'Hostel',    path: '/student/hostel'    },
-  { icon: '📖', label: 'Courses',   path: '/student/courses'   },
-  { icon: '📊', label: 'Results',   path: '/student/results'   },
-  { icon: '📄', label: 'Documents', path: '/student/documents' },
-  { icon: '👤', label: 'Profile',   path: '/student/profile'   },
+  { icon: '⊞',  label: 'Dashboard',      path: '/staff/dashboard'      },
+  { icon: '📖', label: 'My Courses',     path: '/staff/courses'        },
+  { icon: '📤', label: 'Upload Results', path: '/staff/upload-results' },
+  { icon: '👤', label: 'My Students',    path: '/staff/students'       },
+  { icon: '📊', label: 'Result Status',  path: '/staff/result-status'  },
+  { icon: '⚙️', label: 'My Profile',     path: '/staff/profile'        },
 ] as const
-
-type NavLabel = typeof NAV_ITEMS[number]['label']
 
 // ─── Component ────────────────────────────────────────────────────────────────
 
-export default function StudentSidebar({
-  activeItem,
-  pendingPayments = 0,
-}: StudentSidebarProps) {
+export default function StaffSidebar({ activeItem }: StaffSidebarProps) {
   const navigate = useNavigate()
 
   return (
@@ -54,7 +53,7 @@ export default function StudentSidebar({
         }}>🎓</div>
         <div>
           <div style={{ color: '#fff', fontSize: 13, fontWeight: 600 }}>Ronik Polytechnic</div>
-          <div style={{ color: 'rgba(255,255,255,0.5)', fontSize: 10, marginTop: 1 }}>Student Portal</div>
+          <div style={{ color: 'rgba(255,255,255,0.5)', fontSize: 10, marginTop: 1 }}>Staff Portal</div>
         </div>
       </div>
 
@@ -62,9 +61,6 @@ export default function StudentSidebar({
       <div style={{ flex: 1, paddingTop: 8 }}>
         {NAV_ITEMS.map(item => {
           const isActive = item.label === activeItem
-          const badge = item.label === 'Payments' && pendingPayments > 0
-            ? pendingPayments
-            : null
 
           return (
             <div
@@ -96,15 +92,6 @@ export default function StudentSidebar({
               }}>
                 {item.label}
               </span>
-              {badge !== null && (
-                <span style={{
-                  background: '#F9A825', color: '#3E2000',
-                  fontSize: 10, fontWeight: 700,
-                  padding: '2px 7px', borderRadius: 10,
-                }}>
-                  {badge}
-                </span>
-              )}
             </div>
           )
         })}
@@ -133,12 +120,12 @@ export default function StudentSidebar({
             color: '#fff', fontSize: 11, fontWeight: 700,
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             flexShrink: 0,
-          }}>AS</div>
+          }}>SK</div>
 
-          {/* Name & dept */}
+          {/* Name & role */}
           <div style={{ flex: 1 }}>
-            <div style={{ color: '#fff', fontSize: 12, fontWeight: 500 }}>Adebayo Samuel</div>
-            <div style={{ color: 'rgba(255,255,255,0.5)', fontSize: 10, marginTop: 1 }}>ND1 · Computer Science</div>
+            <div style={{ color: '#fff', fontSize: 12, fontWeight: 500 }}>Dr. Salau Kareem</div>
+            <div style={{ color: 'rgba(255,255,255,0.5)', fontSize: 10, marginTop: 1 }}>Lecturer · Comp. Science</div>
           </div>
 
           {/* Logout arrow */}

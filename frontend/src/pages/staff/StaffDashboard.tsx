@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
 
 const myCourses = [
   { code: 'CSC 101', name: 'Introduction to Computing', units: 3, students: 45, programme: 'ND Year 1', status: 'not-uploaded' },
@@ -49,7 +48,6 @@ const statusInfo = (s: string) => {
 }
 
 export default function StaffDashboard() {
-  const navigate = useNavigate()
   const [activeTab, setActiveTab] = useState<'courses' | 'upload' | 'status'>('courses')
   const [uploadCourse, setUploadCourse] = useState('CSC 101')
   const [scores, setScores] = useState(initialScores)

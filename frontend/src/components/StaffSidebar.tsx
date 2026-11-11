@@ -2,8 +2,8 @@ import { useNavigate } from 'react-router-dom'
 
 // ─── Props ────────────────────────────────────────────────────────────────────
 
-interface StudentSidebarProps {
-  activeItem: 'Dashboard' | 'Payments' | 'Hostel' | 'Courses' | 'Results' | 'Documents' | 'Profile'
+interface StaffSidebarProps {
+  activeItem: 'Dashboard' | 'My Courses' | 'Upload Results' | 'My Students' | 'Result Status' | 'My Profile'
   pendingPayments?: number
 }
 
@@ -19,14 +19,14 @@ const NAV_ITEMS = [
   { icon: '👤', label: 'Profile',   path: '/student/profile'   },
 ] as const
 
-type NavLabel = typeof NAV_ITEMS[number]['label']
+// type NavLabel = typeof NAV_ITEMS[number]['label']
 
 // ─── Component ────────────────────────────────────────────────────────────────
 
 export default function StudentSidebar({
   activeItem,
   pendingPayments = 0,
-}: StudentSidebarProps) {
+}: StaffSidebarProps) {
   const navigate = useNavigate()
 
   return (

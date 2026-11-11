@@ -20,9 +20,17 @@ import StudentManagement from './pages/admin/StudentManagement'
 import HostelManagement from './pages/admin/HostelManagement'
 import DocumentRequests from './pages/admin/DocumentRequests'
 import AdminSettings from './pages/admin/AdminSettings'
+import AdminPayments from './pages/admin/AdminPayments'
+import AdminStaff from './pages/admin/AdminStaff'
+import AuditLog from './pages/admin/AuditLog'
 
 // Staff pages
 import StaffDashboard from './pages/staff/StaffDashboard'
+import StaffCourses from './pages/staff/StaffCourses'
+import UploadResults from './pages/staff/UploadResults'
+import MyStudents from './pages/staff/MyStudents'
+import ResultStatus from './pages/staff/ResultStatus'
+import StaffProfile from './pages/staff/StaffProfile'
 
 function App() {
   return (
@@ -49,9 +57,17 @@ function App() {
         <Route path="/admin/hostel" element={<HostelManagement />} />
         <Route path="/admin/document-requests" element={<DocumentRequests />} />
         <Route path="/admin/settings" element={<AdminSettings />} />
+        <Route path="/admin/payments" element={<AdminPayments />} />
+        <Route path="/admin/staff" element={<AdminStaff />} />
+        <Route path="/admin/audit-log" element={<AuditLog />} />
 
         {/* Staff */}
         <Route path="/staff/dashboard" element={<StaffDashboard />} />
+        <Route path="/staff/courses" element={<StaffCourses />} />
+        <Route path="/staff/upload-results" element={<UploadResults />} />
+        <Route path="/staff/students" element={<MyStudents />} />
+        <Route path="/staff/result-status" element={<ResultStatus />} />
+        <Route path="/staff/profile" element={<StaffProfile />} />
       </Routes>
     </BrowserRouter>
   )
