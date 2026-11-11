@@ -93,7 +93,7 @@ export default function HostelBooking() {
   const navigate = useNavigate()
   const [activeBlock, setActiveBlock] = useState<string>('c')
   const [selectedRoom, setSelectedRoom] = useState<Room | null>(null)
-  const [booked, setBooked] = useState(true) // student already has a room
+  const [booked] = useState(true) // student already has a room
 
   const block = BLOCKS.find(b => b.id === activeBlock)!
   const occupancyPct = Math.round((block.occupied / block.capacity) * 100)

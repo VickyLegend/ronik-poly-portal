@@ -2,30 +2,29 @@ import { useNavigate } from 'react-router-dom'
 
 // ─── Props ────────────────────────────────────────────────────────────────────
 
-interface StaffSidebarProps {
-  activeItem:
-    | 'Dashboard'
-    | 'My Courses'
-    | 'Upload Results'
-    | 'My Students'
-    | 'Result Status'
-    | 'My Profile'
+interface StudentSidebarProps {
+  activeItem: 'Dashboard' | 'Payments' | 'Hostel' | 'Courses' | 'Results' | 'Documents' | 'Profile'
+  pendingPayments?: number
 }
 
 // ─── Nav config ───────────────────────────────────────────────────────────────
 
 const NAV_ITEMS = [
-  { icon: '⊞',  label: 'Dashboard',      path: '/staff/dashboard'      },
-  { icon: '📖', label: 'My Courses',     path: '/staff/courses'        },
-  { icon: '📤', label: 'Upload Results', path: '/staff/upload-results' },
-  { icon: '👤', label: 'My Students',    path: '/staff/students'       },
-  { icon: '📊', label: 'Result Status',  path: '/staff/result-status'  },
-  { icon: '⚙️', label: 'My Profile',     path: '/staff/profile'        },
+  { icon: '⊞', label: 'Dashboard', path: '/student/dashboard' },
+  { icon: '💳', label: 'Payments',  path: '/student/pay-fees'  },
+  { icon: '🏠', label: 'Hostel',    path: '/student/hostel'    },
+  { icon: '📖', label: 'Courses',   path: '/student/courses'   },
+  { icon: '📊', label: 'Results',   path: '/student/results'   },
+  { icon: '📄', label: 'Documents', path: '/student/documents' },
+  { icon: '👤', label: 'Profile',   path: '/student/profile'   },
 ] as const
 
 // ─── Component ────────────────────────────────────────────────────────────────
 
-export default function StaffSidebar({ activeItem }: StaffSidebarProps) {
+export default function StudentSidebar({
+  activeItem,
+  pendingPayments = 0,
+}: StudentSidebarProps) {
   const navigate = useNavigate()
 
   return (
@@ -53,7 +52,7 @@ export default function StaffSidebar({ activeItem }: StaffSidebarProps) {
         }}>🎓</div>
         <div>
           <div style={{ color: '#fff', fontSize: 13, fontWeight: 600 }}>Ronik Polytechnic</div>
-          <div style={{ color: 'rgba(255,255,255,0.5)', fontSize: 10, marginTop: 1 }}>Staff Portal</div>
+          <div style={{ color: 'rgba(255,255,255,0.5)', fontSize: 10, marginTop: 1 }}>Student Portal</div>
         </div>
       </div>
 
@@ -61,6 +60,9 @@ export default function StaffSidebar({ activeItem }: StaffSidebarProps) {
       <div style={{ flex: 1, paddingTop: 8 }}>
         {NAV_ITEMS.map(item => {
           const isActive = item.label === activeItem
+          const badge = item.label === 'Payments' && pendingPayments > 0
+            ? pendingPayments
+            : null
 
           return (
             <div
@@ -92,6 +94,15 @@ export default function StaffSidebar({ activeItem }: StaffSidebarProps) {
               }}>
                 {item.label}
               </span>
+              {badge !== null && (
+                <span style={{
+                  background: '#F9A825', color: '#3E2000',
+                  fontSize: 10, fontWeight: 700,
+                  padding: '2px 7px', borderRadius: 10,
+                }}>
+                  {badge}
+                </span>
+              )}
             </div>
           )
         })}
@@ -113,22 +124,19 @@ export default function StaffSidebar({ activeItem }: StaffSidebarProps) {
             (e.currentTarget as HTMLDivElement).style.background = 'transparent'
           }}
         >
-          {/* Avatar */}
           <div style={{
             width: 30, height: 30, borderRadius: '50%',
             background: 'rgba(255,255,255,0.25)',
             color: '#fff', fontSize: 11, fontWeight: 700,
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             flexShrink: 0,
-          }}>SK</div>
+          }}>AS</div>
 
-          {/* Name & role */}
           <div style={{ flex: 1 }}>
-            <div style={{ color: '#fff', fontSize: 12, fontWeight: 500 }}>Dr. Salau Kareem</div>
-            <div style={{ color: 'rgba(255,255,255,0.5)', fontSize: 10, marginTop: 1 }}>Lecturer · Comp. Science</div>
+            <div style={{ color: '#fff', fontSize: 12, fontWeight: 500 }}>Adebayo Samuel</div>
+            <div style={{ color: 'rgba(255,255,255,0.5)', fontSize: 10, marginTop: 1 }}>ND1 · Computer Science</div>
           </div>
 
-          {/* Logout arrow */}
           <span style={{ fontSize: 14, color: 'rgba(255,255,255,0.35)' }}>→</span>
         </div>
       </div>
