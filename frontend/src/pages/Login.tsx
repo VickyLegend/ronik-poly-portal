@@ -113,7 +113,6 @@ export default function Login() {
           {/* Security bar */}
           <div style={{ borderTop: '1px solid var(--border)', marginTop: '2rem', paddingTop: '1rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
             <div style={{ background: 'var(--gold)', borderRadius: '50%', width: 18, height: 18, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 10 }}>🛡️</div>
-            <span style={{ fontSize: 11, color: 'var(--text3)' }}>256-bit SSL encrypted · Powered by Flutterwave</span>
           </div>
         </div>
       </div>

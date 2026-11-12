@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router-dom'
+import Logo from './Logo'
 
 // ─── Props ────────────────────────────────────────────────────────────────────
 
@@ -46,12 +47,7 @@ export default function StudentSidebar({
         borderBottom: '1px solid rgba(255,255,255,0.1)',
         display: 'flex', alignItems: 'center', gap: 8,
       }}>
-        <div style={{
-          width: 32, height: 32, borderRadius: '50%',
-          background: 'rgba(255,255,255,0.18)',
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-          fontSize: 16, flexShrink: 0,
-        }}>🎓</div>
+        <Logo size={32} />
         <div>
           <div style={{ color: '#fff', fontSize: 13, fontWeight: 600 }}>Ronik Polytechnic</div>
           <div style={{ color: 'rgba(255,255,255,0.5)', fontSize: 10, marginTop: 1 }}>Student Portal</div>

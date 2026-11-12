@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import Logo from '../../components/Logo'
 
 const myCourses = [
   { code: 'CSC 101', name: 'Introduction to Computing', units: 3, students: 45, programme: 'ND Year 1', status: 'not-uploaded' },
@@ -74,7 +75,7 @@ export default function StaffDashboard() {
     <div style={{ display: 'flex', minHeight: '100vh' }}>
       <aside style={{ width: 220, background: 'var(--green)', display: 'flex', flexDirection: 'column', position: 'fixed', top: 0, left: 0, bottom: 0 }}>
         <div style={{ padding: '1.1rem 1rem', borderBottom: '1px solid rgba(255,255,255,0.1)', display: 'flex', alignItems: 'center', gap: 8 }}>
-          <div style={{ width: 32, height: 32, borderRadius: '50%', background: 'rgba(255,255,255,0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>🎓</div>
+          <Logo size={32} />
           <div>
             <div style={{ color: '#fff', fontSize: 13, fontWeight: 600 }}>Ronik Polytechnic</div>
             <div style={{ color: 'rgba(255,255,255,0.5)', fontSize: 10 }}>Staff Portal</div>

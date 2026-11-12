@@ -249,7 +249,6 @@ export default function PayFees() {
                 </button>
 
                 <div style={{ textAlign: 'center', marginTop: 10, fontSize: 11, color: '#9E9E9E' }}>
-                  Secured by Flutterwave · 256-bit SSL
                 </div>
               </div>
 

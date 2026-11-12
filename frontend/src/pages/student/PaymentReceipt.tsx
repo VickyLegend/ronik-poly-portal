@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router-dom'
 import StudentSidebar from '../../components/StudentSidebar'
+import Logo from '../../components/Logo'
 
 export default function PaymentReceipt() {
   const navigate = useNavigate()
@@ -47,7 +48,7 @@ export default function PaymentReceipt() {
                 {/* Receipt header */}
                 <div style={{ background: '#1B5E20', padding: '1.5rem 2rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                    <div style={{ width: 40, height: 40, borderRadius: '50%', background: 'rgba(255,255,255,0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20 }}>🎓</div>
+                    <Logo size={40} />
                     <div>
                       <div style={{ color: '#fff', fontSize: 14, fontWeight: 700 }}>Ronik Polytechnic</div>
                       <div style={{ color: 'rgba(255,255,255,0.7)', fontSize: 11, marginTop: 1 }}>Official Payment Receipt</div>
