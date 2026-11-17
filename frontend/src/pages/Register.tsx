@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { authApi, ApiError } from '../lib/api'
+import { useAuth } from '../context/AuthContext'
 import { useNavigate } from 'react-router-dom'
 import Logo from '../components/Logo'
 
@@ -133,7 +135,45 @@ const hintStyle: React.CSSProperties = {
 
 export default function Register() {
   const navigate = useNavigate()
+  const { setAuth } = useAuth()
   const [step, setStep] = useState(1)
+  const [submitError, setSubmitError] = useState('')
+  const [submitting, setSubmitting] = useState(false)
+
+  const handleSubmit = async () => {
+    setSubmitError('')
+    if (!form.email || !form.password) {
+      setSubmitError('Email and password are required.')
+      return
+    }
+    if (form.password !== form.confirmPassword) {
+      setSubmitError('Passwords do not match.')
+      return
+    }
+    setSubmitting(true)
+    try {
+      const data = await authApi.register({
+        email:           form.email,
+        password:        form.password,
+        first_name:      form.firstName,
+        last_name:       form.surname,
+        matric_number:   form.admissionNumber,
+        department:      form.department,
+        faculty:         form.faculty,
+        programme:       form.programme,
+        entry_year:      form.entryYear,
+        phone:           form.phone,
+        gender:          form.gender,
+        state_of_origin: form.stateOfOrigin,
+        passport_photo:  form.passportFile,
+      })
+      setAuth(data.user, data.access, data.refresh)
+      navigate('/student/dashboard')
+    } catch (err) {
+      setSubmitError(err instanceof ApiError ? err.message : 'Registration failed. Please try again.')
+      setSubmitting(false)
+    }
+  }
 
   const [form, setForm] = useState<FormData>({
     surname: '', firstName: '', middleName: '', dob: '',
@@ -854,10 +894,15 @@ export default function Register() {
           </div>
         </div>
 
+        {submitError && (
+          <div style={{ background: 'var(--red-bg)', color: 'var(--red)', fontSize: 12, padding: '8px 12px', borderRadius: 8, marginTop: '1rem' }}>
+            {submitError}
+          </div>
+        )}
         <NavRow
           onBack={() => setStep(4)}
-          onNext={() => { /* Flutterwave handles submission */ }}
-          nextLabel="Complete registration →"
+          onNext={handleSubmit}
+          nextLabel={submitting ? 'Creating account…' : 'Complete registration →'}
         />
       </div>
     )

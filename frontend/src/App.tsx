@@ -1,4 +1,5 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { Routes, Route, Navigate } from 'react-router-dom'
+import ProtectedRoute from './components/ProtectedRoute'
 
 // Auth pages
 import Login from './pages/Login'
@@ -34,42 +35,40 @@ import StaffProfile from './pages/staff/StaffProfile'
 
 function App() {
   return (
-    <BrowserRouter>
-      <Routes>
-        {/* Public */}
-        <Route path="/" element={<Navigate to="/login" />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />
+    <Routes>
+      {/* Public */}
+      <Route path="/"         element={<Navigate to="/login" />} />
+      <Route path="/login"    element={<Login />} />
+      <Route path="/register" element={<Register />} />
 
-        {/* Student */}
-        <Route path="/student/dashboard" element={<Dashboard />} />
-        <Route path="/student/pay-fees" element={<PayFees />} />
-        <Route path="/student/receipt" element={<PaymentReceipt />} />
-        <Route path="/student/hostel" element={<HostelBooking />} />
-        <Route path="/student/courses" element={<CourseRegistration />} />
-        <Route path="/student/results" element={<Results />} />
-        <Route path="/student/documents" element={<Documents />} />
-        <Route path="/student/profile" element={<Profile />} />
+      {/* Student */}
+      <Route path="/student/dashboard" element={<ProtectedRoute allowedRoles={['student']}><Dashboard /></ProtectedRoute>} />
+      <Route path="/student/pay-fees"  element={<ProtectedRoute allowedRoles={['student']}><PayFees /></ProtectedRoute>} />
+      <Route path="/student/receipt"   element={<ProtectedRoute allowedRoles={['student']}><PaymentReceipt /></ProtectedRoute>} />
+      <Route path="/student/hostel"    element={<ProtectedRoute allowedRoles={['student']}><HostelBooking /></ProtectedRoute>} />
+      <Route path="/student/courses"   element={<ProtectedRoute allowedRoles={['student']}><CourseRegistration /></ProtectedRoute>} />
+      <Route path="/student/results"   element={<ProtectedRoute allowedRoles={['student']}><Results /></ProtectedRoute>} />
+      <Route path="/student/documents" element={<ProtectedRoute allowedRoles={['student']}><Documents /></ProtectedRoute>} />
+      <Route path="/student/profile"   element={<ProtectedRoute allowedRoles={['student']}><Profile /></ProtectedRoute>} />
 
-        {/* Admin */}
-        <Route path="/admin/dashboard" element={<AdminDashboard />} />
-        <Route path="/admin/students" element={<StudentManagement />} />
-        <Route path="/admin/hostel" element={<HostelManagement />} />
-        <Route path="/admin/document-requests" element={<DocumentRequests />} />
-        <Route path="/admin/settings" element={<AdminSettings />} />
-        <Route path="/admin/payments" element={<AdminPayments />} />
-        <Route path="/admin/staff" element={<AdminStaff />} />
-        <Route path="/admin/audit-log" element={<AuditLog />} />
+      {/* Admin */}
+      <Route path="/admin/dashboard"         element={<ProtectedRoute allowedRoles={['admin']}><AdminDashboard /></ProtectedRoute>} />
+      <Route path="/admin/students"          element={<ProtectedRoute allowedRoles={['admin']}><StudentManagement /></ProtectedRoute>} />
+      <Route path="/admin/hostel"            element={<ProtectedRoute allowedRoles={['admin']}><HostelManagement /></ProtectedRoute>} />
+      <Route path="/admin/document-requests" element={<ProtectedRoute allowedRoles={['admin']}><DocumentRequests /></ProtectedRoute>} />
+      <Route path="/admin/settings"          element={<ProtectedRoute allowedRoles={['admin']}><AdminSettings /></ProtectedRoute>} />
+      <Route path="/admin/payments"          element={<ProtectedRoute allowedRoles={['admin']}><AdminPayments /></ProtectedRoute>} />
+      <Route path="/admin/staff"             element={<ProtectedRoute allowedRoles={['admin']}><AdminStaff /></ProtectedRoute>} />
+      <Route path="/admin/audit-log"         element={<ProtectedRoute allowedRoles={['admin']}><AuditLog /></ProtectedRoute>} />
 
-        {/* Staff */}
-        <Route path="/staff/dashboard" element={<StaffDashboard />} />
-        <Route path="/staff/courses" element={<StaffCourses />} />
-        <Route path="/staff/upload-results" element={<UploadResults />} />
-        <Route path="/staff/students" element={<MyStudents />} />
-        <Route path="/staff/result-status" element={<ResultStatus />} />
-        <Route path="/staff/profile" element={<StaffProfile />} />
-      </Routes>
-    </BrowserRouter>
+      {/* Staff */}
+      <Route path="/staff/dashboard"      element={<ProtectedRoute allowedRoles={['staff']}><StaffDashboard /></ProtectedRoute>} />
+      <Route path="/staff/courses"        element={<ProtectedRoute allowedRoles={['staff']}><StaffCourses /></ProtectedRoute>} />
+      <Route path="/staff/upload-results" element={<ProtectedRoute allowedRoles={['staff']}><UploadResults /></ProtectedRoute>} />
+      <Route path="/staff/students"       element={<ProtectedRoute allowedRoles={['staff']}><MyStudents /></ProtectedRoute>} />
+      <Route path="/staff/result-status"  element={<ProtectedRoute allowedRoles={['staff']}><ResultStatus /></ProtectedRoute>} />
+      <Route path="/staff/profile"        element={<ProtectedRoute allowedRoles={['staff']}><StaffProfile /></ProtectedRoute>} />
+    </Routes>
   )
 }
 
