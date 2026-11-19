@@ -1,5 +1,7 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Logo from '../../components/Logo'
+import { useAuth } from '../../context/AuthContext'
+import { staffApi } from '../../lib/api'
 
 const myCourses = [
   { code: 'CSC 101', name: 'Introduction to Computing', units: 3, students: 45, programme: 'ND Year 1', status: 'not-uploaded' },
@@ -49,6 +51,21 @@ const statusInfo = (s: string) => {
 }
 
 export default function StaffDashboard() {
+  const { user, logout } = useAuth()
+  const [staffProfile, setStaffProfile] = useState<any>(null)
+
+  useEffect(() => {
+    staffApi.getProfile()
+      .then((data: any) => setStaffProfile(data))
+      .catch(() => {})
+  }, [])
+
+  const firstName  = staffProfile?.user?.first_name ?? user?.first_name ?? ''
+  const lastName   = staffProfile?.user?.last_name  ?? user?.last_name  ?? ''
+  const department = staffProfile?.department ?? 'Department'
+  const position   = staffProfile?.position   ?? 'Lecturer'
+  const initials   = `${firstName[0] ?? ''}${lastName[0] ?? ''}`.toUpperCase()
+
   const [activeTab, setActiveTab] = useState<'courses' | 'upload' | 'status'>('courses')
   const [uploadCourse, setUploadCourse] = useState('CSC 101')
   const [scores, setScores] = useState(initialScores)
@@ -93,10 +110,10 @@ export default function StaffDashboard() {
         </div>
         <div style={{ padding: '0.75rem', borderTop: '1px solid rgba(255,255,255,0.1)' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '8px 10px' }}>
-            <div style={{ width: 30, height: 30, borderRadius: '50%', background: 'rgba(255,255,255,0.25)', color: '#fff', fontSize: 11, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>SK</div>
+            <div style={{ width: 30, height: 30, borderRadius: '50%', background: 'rgba(255,255,255,0.25)', color: '#fff', fontSize: 11, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{initials}</div>
             <div>
-              <div style={{ color: '#fff', fontSize: 12, fontWeight: 500 }}>Dr. Salau Kareem</div>
-              <div style={{ color: 'rgba(255,255,255,0.5)', fontSize: 10 }}>Lecturer · Comp. Science</div>
+              <div style={{ color: '#fff', fontSize: 12, fontWeight: 500 }}>{firstName} {lastName}</div>
+              <div style={{ color: 'rgba(255,255,255,0.5)', fontSize: 10 }}>{position} · {department}</div>
             </div>
           </div>
         </div>
@@ -105,13 +122,13 @@ export default function StaffDashboard() {
       <main style={{ marginLeft: 220, flex: 1, display: 'flex', flexDirection: 'column' }}>
         <header style={{ background: '#fff', borderBottom: '1px solid var(--border)', padding: '0.875rem 2rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', position: 'sticky', top: 0, zIndex: 50 }}>
           <div>
-            <div style={{ fontSize: 15, fontWeight: 600 }}>Good morning, Dr. Salau 👋</div>
+            <div style={{ fontSize: 15, fontWeight: 600 }}>{`Good morning, ${firstName} 👋`}</div>
             <div style={{ fontSize: 12, color: 'var(--text2)', marginTop: 1 }}>2024/2025 · 2nd Semester · Computer Science Dept.</div>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <span style={{ fontSize: 11, fontWeight: 700, background: '#E3F2FD', color: '#1565C0', padding: '4px 10px', borderRadius: 20 }}>Lecturer</span>
+            <span style={{ fontSize: 11, fontWeight: 700, background: '#E3F2FD', color: '#1565C0', padding: '4px 10px', borderRadius: 20 }}>{position}</span>
             <span style={{ fontSize: 20 }}>🔔</span>
-            <div style={{ width: 34, height: 34, borderRadius: '50%', background: 'var(--green)', color: '#fff', fontSize: 12, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>SK</div>
+            <div style={{ width: 34, height: 34, borderRadius: '50%', background: 'var(--green)', color: '#fff', fontSize: 12, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }} onClick={logout}>{initials}</div>
           </div>
         </header>
 

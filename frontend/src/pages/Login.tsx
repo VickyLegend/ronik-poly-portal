@@ -5,12 +5,12 @@ import { authApi, ApiError } from '../lib/api'
 import { useAuth } from '../context/AuthContext'
 
 export default function Login() {
-  const [activeTab, setActiveTab]     = useState<'student' | 'staff'>('student')
+  const [activeTab, setActiveTab]       = useState<'student' | 'staff'>('student')
   const [showPassword, setShowPassword] = useState(false)
-  const [identifier, setIdentifier]   = useState('')
-  const [password, setPassword]       = useState('')
-  const [error, setError]             = useState('')
-  const [loading, setLoading]         = useState(false)
+  const [identifier, setIdentifier]     = useState('')
+  const [password, setPassword]         = useState('')
+  const [error, setError]               = useState('')
+  const [loading, setLoading]           = useState(false)
 
   const { setAuth } = useAuth()
   const navigate    = useNavigate()
@@ -27,7 +27,6 @@ export default function Login() {
       const data = await authApi.login(identifier.trim(), password)
       setAuth(data.user, data.access, data.refresh)
 
-      // Redirect based on role
       if (data.user.role === 'student') navigate('/student/dashboard')
       else if (data.user.role === 'staff') navigate('/staff/dashboard')
       else navigate('/admin/dashboard')
@@ -54,7 +53,6 @@ export default function Login() {
             <div style={{ fontSize: 13, color: 'var(--text2)' }}>Access your student or staff account</div>
           </div>
 
-          {/* Tab toggle */}
           <div style={{ display: 'flex', border: '1px solid var(--border2)', borderRadius: 'var(--radius)', overflow: 'hidden', marginBottom: '1.5rem' }}>
             {(['student', 'staff'] as const).map((tab) => (
               <button
@@ -70,7 +68,6 @@ export default function Login() {
             ))}
           </div>
 
-          {/* Identifier */}
           <div style={{ marginBottom: '1rem' }}>
             <label style={{ fontSize: 12, color: 'var(--text2)', display: 'block', marginBottom: 6 }}>
               {activeTab === 'student' ? 'Matric number or email' : 'Staff ID or email'}{' '}
@@ -89,7 +86,6 @@ export default function Login() {
             </div>
           </div>
 
-          {/* Password */}
           <div style={{ marginBottom: '0.75rem' }}>
             <label style={{ fontSize: 12, color: 'var(--text2)', display: 'block', marginBottom: 6 }}>
               Password <span style={{ color: 'var(--red)' }}>*</span>
@@ -110,14 +106,12 @@ export default function Login() {
             </div>
           </div>
 
-          {/* Error */}
           {error && (
             <div style={{ background: 'var(--red-bg)', color: 'var(--red)', fontSize: 12, padding: '8px 12px', borderRadius: 'var(--radius)', marginBottom: '1rem' }}>
               {error}
             </div>
           )}
 
-          {/* Remember + Forgot */}
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
             <label style={{ display: 'flex', alignItems: 'center', gap: 6, cursor: 'pointer', fontSize: 12, color: 'var(--text2)' }}>
               <input type="checkbox" /> Remember this device
@@ -125,7 +119,6 @@ export default function Login() {
             <span style={{ fontSize: 12, color: 'var(--green)', fontWeight: 500, cursor: 'pointer' }}>Forgot password?</span>
           </div>
 
-          {/* Sign in button */}
           <button
             onClick={handleLogin}
             disabled={loading}
@@ -134,14 +127,14 @@ export default function Login() {
               background: loading ? 'var(--green-mid)' : 'var(--green)',
               color: '#fff', border: 'none',
               borderRadius: 'var(--radius)',
-              fontSize: 14, fontWeight: 600, cursor: loading ? 'not-allowed' : 'pointer',
+              fontSize: 14, fontWeight: 600,
+              cursor: loading ? 'not-allowed' : 'pointer',
               opacity: loading ? 0.8 : 1,
             }}
           >
             {loading ? 'Signing in…' : 'Sign in →'}
           </button>
 
-          {/* Register link */}
           <div style={{ textAlign: 'center', marginTop: '1.25rem', fontSize: 13 }}>
             <span style={{ color: 'var(--text2)' }}>New student? </span>
             <span onClick={() => navigate('/register')} style={{ color: 'var(--green)', fontWeight: 500, cursor: 'pointer' }}>
@@ -149,9 +142,9 @@ export default function Login() {
             </span>
           </div>
 
-          {/* Security bar */}
           <div style={{ borderTop: '1px solid var(--border)', marginTop: '2rem', paddingTop: '1rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
             <div style={{ background: 'var(--gold)', borderRadius: '50%', width: 18, height: 18, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 10 }}>🛡️</div>
+            <span style={{ fontSize: 11, color: 'var(--text3)' }}>256-bit SSL encrypted · Powered by Flutterwave</span>
           </div>
 
         </div>

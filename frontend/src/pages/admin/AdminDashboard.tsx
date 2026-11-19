@@ -1,5 +1,8 @@
+import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import AdminSidebar from '../../components/AdminSidebar'
+import { useAuth } from '../../context/AuthContext'
+import { apiFetch } from '../../lib/api'
 
 // TODO: connect to API
 const REVENUE = [
@@ -10,7 +13,7 @@ const REVENUE = [
 ]
 
 const STAT_CARDS = [
-  { label: 'Total students',       value: '2,847', sub: 'active enrolments',          color: 'var(--text)',  alert: false },
+  { label: 'Total students',       value: String(totalStudents), sub: 'active enrolments',          color: 'var(--text)',  alert: false },
   { label: 'Fees collected',       value: '94%',   sub: 'of expected this semester',  color: 'var(--green)', alert: false },
   { label: 'Hostel occupancy',     value: '87%',   sub: 'across all 4 blocks',        color: 'var(--green)', alert: false },
   { label: 'Pending doc requests', value: '7',     sub: 'awaiting processing',        color: 'var(--gold)',  alert: true  },
@@ -41,6 +44,26 @@ const QUICK_ACTIONS = [
 
 export default function AdminDashboard() {
   const navigate = useNavigate()
+  const { user, logout } = useAuth()
+  const [stats, setStats] = useState<any>(null)
+
+  useEffect(() => {
+    apiFetch('/admin/stats/')
+      .then((data: any) => setStats(data))
+      .catch(() => {})
+  }, [])
+
+  const firstName   = user?.first_name ?? ''
+  const lastName    = user?.last_name  ?? ''
+  const initials    = `${firstName[0] ?? ''}${lastName[0] ?? ''}`.toUpperCase()
+  const totalStudents = stats?.total_students ?? '—'
+
+  function getGreeting() {
+    const h = new Date().getHours()
+    if (h < 12) return 'Good morning'
+    if (h < 17) return 'Good afternoon'
+    return 'Good evening'
+  }
 
   return (
     <div style={{ display: 'flex', minHeight: '100vh' }}>
@@ -57,7 +80,7 @@ export default function AdminDashboard() {
           position: 'sticky', top: 0, zIndex: 50,
         }}>
           <div>
-            <div style={{ fontSize: 15, fontWeight: 600 }}>Good morning, Dr. Afolabi 👋</div>
+            <div style={{ fontSize: 15, fontWeight: 600 }}>{`${getGreeting()}, ${firstName} 👋`}</div>
             <div style={{ fontSize: 12, color: 'var(--text2)', marginTop: 1 }}>
               2024/2025 · 1st Semester · Ronik Polytechnic
             </div>
@@ -73,7 +96,7 @@ export default function AdminDashboard() {
               background: '#0D3B11', color: '#fff',
               fontSize: 12, fontWeight: 700,
               display: 'flex', alignItems: 'center', justifyContent: 'center',
-            }}>DA</div>
+            }>{initials}</div>
           </div>
         </header>
 
